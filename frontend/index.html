@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anomaly Detection · Control Panel</title>
+  <link rel="stylesheet" href="/ui/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>Stock &amp; Crypto Anomaly Detection</h1>
+    </div>
+    <span class="env" id="env-badge">connecting…</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <h2>Run analysis</h2>
+      <label>Symbol
+        <input id="symbol" type="text" value="AAPL" placeholder="AAPL / bitcoin" />
+      </label>
+      <label>Source
+        <select id="source">
+          <option value="sample">Sample (offline demo)</option>
+          <option value="yfinance">Yahoo Finance (stocks)</option>
+          <option value="coingecko">CoinGecko (crypto)</option>
+        </select>
+      </label>
+      <div class="row">
+        <label>Lookback (days)
+          <input id="lookback" type="number" value="365" min="5" max="3650" />
+        </label>
+        <label>Window
+          <input id="window" type="number" value="20" min="2" max="250" />
+        </label>
+      </div>
+      <label>Z-score threshold
+        <input id="zthreshold" type="number" value="3.0" step="0.1" min="0.5" max="10" />
+      </label>
+      <button id="run-btn">Detect anomalies</button>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section class="panel results">
+      <div class="metrics" id="metrics"></div>
+      <div class="chart-wrap"><canvas id="price-chart"></canvas></div>
+      <h3>Flagged anomalies</h3>
+      <div class="table-wrap">
+        <table id="anomaly-table">
+          <thead>
+            <tr><th>Date</th><th>Close</th><th>Return</th><th>Z-score</th><th>Methods</th><th>Severity</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/ui/app.js"></script>
+</body>
+</html>
